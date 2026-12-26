@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Tienda Online</title>
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Tu archivo CSS personalizado -->
+    <link rel="stylesheet" href="{% static 'productos/css/dashboard.css' %}">
+</head>
+<body>
+
+    <div class="contenedor">
+        
+        <!-- Cabecera -->
+        <header class="cabecera">
+            <span class="etiqueta-entorno">Entorno de Desarrollo</span>
+            <h1>Panel de Control</h1>
+            <p>Gestión de productos, registro de clientes y consultas de la tienda.</p>
+        </header>
+
+        <!-- Estadísticas Rápidas -->
+        <section class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-label">Total Productos</span>
+                <span class="stat-valor">{{ resumen.total_productos }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">En Oferta</span>
+                <span class="stat-valor">{{ resumen.en_oferta }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Categorías</span>
+                <span class="stat-valor">{{ resumen.categorias }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Sucursales</span>
+                <span class="stat-valor">{{ resumen.sucursales }}</span>
+            </div>
+        </section>
+
+        <!-- Módulos -->
+        <h2 class="titulo-seccion">Módulos de la Aplicación</h2>
+        <div class="modulos-grid">
+            
+            <!-- Card 1: Productos -->
+            <div class="modulo-card">
+                <div class="icono-modulo">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <h3 class="modulo-titulo">Ver Productos</h3>
+                <p class="modulo-desc">Explora el catálogo de productos, precios y artículos en oferta de la tienda.</p>
+                <a href="{% url 'lista_productos' %}" class="btn-modulo">Ir al Catálogo <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <!-- Card 2: Registro Cliente -->
+            <div class="modulo-card">
+                <div class="icono-modulo">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h3 class="modulo-titulo">Registrar Cliente</h3>
+                <p class="modulo-desc">Nuevo formulario con validación estricta de teléfono (10 dígitos), edad y mayoría de edad.</p>
+                <a href="{% url 'registro_cliente' %}" class="btn-modulo">Registrar Cliente <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <!-- Card 3: Contactos -->
+            <div class="modulo-card">
+                <div class="icono-modulo">
+                    <i class="bi bi-envelope-paper"></i>
+                </div>
+                <h3 class="modulo-titulo">Contacto y Consultas</h3>
+                <p class="modulo-desc">Formulario de consultas para que los clientes envíen dudas sobre productos.</p>
+                <a href="{% url 'contacto_tienda' %}" class="btn-modulo">Ir a Contacto <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+        </div>
+
+        <!-- Pie -->
+        <footer class="pie">
+            <p>© 2026 Curso Django - Laboratorio N° 6 | Sistema de Gestión de Tienda</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
