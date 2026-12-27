@@ -76,7 +76,6 @@ WSGI_APPLICATION = 'proyecto_django.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-import dj_database_url
 
 
 DATABASES = {
